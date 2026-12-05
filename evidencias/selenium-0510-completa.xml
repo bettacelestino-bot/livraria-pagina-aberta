@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="179.705" tests="8" errors="0" skipped="0" failures="0">
+  <testcase name="carrinhoComDoisLivros" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="20.813">
+  </testcase>
+  <testcase name="compraComDadosCadastrados" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="18.03">
+  </testcase>
+  <testcase name="novosDadosDuranteCompra" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="27.243">
+  </testcase>
+  <testcase name="regraMinimaDoisCartoes" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="18.873">
+  </testcase>
+  <testcase name="excecaoPagamentoComCupom" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="21.762">
+  </testcase>
+  <testcase name="cupomDeDiferenca" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="20.186">
+  </testcase>
+  <testcase name="pedidoPersistido" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="18.148">
+  </testcase>
+  <testcase name="cartaoTemporario" classname="com.livraria.sistema.Entrega20261005CriacaoPedidoSeleniumTest" time="21.133">
+  </testcase>
+</testsuite>

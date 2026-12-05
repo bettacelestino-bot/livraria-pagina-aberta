@@ -1,0 +1,9 @@
+{
+  "versao": "v2",
+  "modelo_base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "tecnica": "LoRA",
+  "exemplos": 14,
+  "passos": 42,
+  "epocas": 3,
+  "quantidade_feedbacks_revisados": 3
+}

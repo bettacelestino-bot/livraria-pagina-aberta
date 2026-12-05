@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria Página Aberta - Painel Administrativo</title>
+    <link rel="stylesheet" href="/css/style.css?v=7">
+</head>
+
+<body>
+
+    <header>
+        <h1>🛠️ Painel ADM — Livraria Página Aberta</h1>
+
+        <nav style="display: flex; gap: 20px; align-items: center;">
+            <a href="/"
+               style="background: #2563eb;
+                      color: white;
+                      padding: 10px 20px;
+                      border-radius: 8px;
+                      text-decoration: none;
+                      font-weight: bold;">
+                Ir para a Vitrine
+            </a>
+        </nav>
+    </header>
+
+
+    <main class="container"
+          style="max-width: 95% !important;
+                 width: 95% !important;">
+
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 1: CONSULTA E GESTÃO DE CLIENTES                -->
+        <!-- RF0024 - CONSULTAR CLIENTES                           -->
+        <!-- Dados vindos do SQL Server pelo AdminController       -->
+        <!-- ===================================================== -->
+
+        <div class="card" style="margin-bottom: 35px;">
+
+            <h2>👥 Consulta e Gestão de Clientes Cadastrados</h2>
+
+
+            <p style="color: #475569; margin-bottom: 20px;">
+                Consulte todos os clientes registrados no sistema
+                e gerencie o status das contas.
+            </p>
+
+        <!-- ===================================================== -->
+        <!-- MENSAGENS DE SUCESSO E ERRO                           -->
+        <!-- ===================================================== -->
+
+        <div th:if="${mensagem}"
+     th:text="${mensagem}"
+     style="padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #166534;
+            font-weight: bold;">
+        </div>
+
+        <div th:if="${erro}"
+            th:text="${erro}"
+            style="padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #fee2e2;
+            color: #991b1b;
+            font-weight: bold;">
+        </div>
+            <!-- ===================================================== -->
+            <!-- RF0024 - CONSULTA DE CLIENTES NO SQL SERVER           -->
+            <!-- ===================================================== -->
+
+        <form th:action="@{/dashboard}"
+            method="get"
+            style="display: flex; gap: 15px; margin-bottom: 20px;">
+
+            <input type="text"
+           id="filtro-cliente-admin"
+           name="termo"
+           th:value="${termo}"
+           placeholder="🔍 Consultar cliente por nome ou e-mail..."
+           autocomplete="off"
+           style="margin: 0;">
+
+            <button type="submit"
+            style="width: auto;
+                   margin: 0;
+                   padding: 0 25px;">
+            Consultar
+            </button>
+
+    </form>
+
+            <div style="display:flex; gap:10px; margin-bottom:12px;">
+                <button type="button" id="btn-clientes-todos" onclick="alternarTabelaAdmin('clientes')" style="width:auto; padding:9px 16px; background:#475569;">Expandir todos os clientes</button>
+            </div>
+            <div id="resultado-clientes-admin" style="display:none; overflow-x:auto;">
+            <!-- TABELA DE CLIENTES -->
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>E-mail</th>
+                        <th>Endereço</th>
+                        <th>Status</th>
+                        <th style="text-align: center;">Ações</th>
+                    </tr>
+                </thead>
+
+
+                <tbody id="tabela-clientes-admin">
+
+                    <!--
+                        RF0024
+                        O Thymeleaf percorre a lista "clientes"
+                        enviada pelo AdminController.
+                    -->
+                    <tr th:each="cliente : ${clientes}">
+
+                        <td th:text="${cliente.nome}">
+                            Nome
+                        </td>
+
+                        <td th:text="${cliente.email}">
+                            E-mail
+                        </td>
+
+                        <!--
+                            Ligaremos o endereço do SQL Server
+                            na próxima etapa.
+                        -->
+                        <td>
+                            -
+                        </td>
+
+                        <td th:text="${cliente.ativo ? 'Ativo' : 'Inativo'}">
+                            Status
+                        </td>
+
+                      <td style="text-align: center;">
+
+                        <!-- RF0022 - ALTERAR CLIENTE -->
+                    <a th:href="@{/dashboard/clientes/editar/{id}(id=${cliente.id})}"
+                        style="display: inline-block;
+                             padding: 8px 14px;
+                             border-radius: 6px;
+                             text-decoration: none;
+                              font-weight: bold;
+                             background: #2563eb;
+                             color: white;
+                             margin-right: 8px;">
+                             Alterar
+                    </a>
+
+                    <!-- RF0023 - ATIVAR / INATIVAR CLIENTE -->
+                    <a th:href="@{/dashboard/clientes/status/{id}(id=${cliente.id})}"
+                        th:text="${cliente.ativo ? 'Inativar' : 'Ativar'}"
+                        style="display: inline-block;
+                        padding: 8px 14px;
+                        border-radius: 6px;
+                         text-decoration: none;
+                        font-weight: bold;
+                        background: #facc15;
+                        color: #064e3b;">
+                        Alterar Status
+                    </a>
+                    </td>
+
+                    </tr>
+
+
+                    <!-- Caso realmente não exista nenhum cliente -->
+                    <tr th:if="${#lists.isEmpty(clientes)}">
+
+                        <td colspan="5"
+                            style="text-align: center;">
+
+                            Nenhum cliente cadastrado no momento.
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+            </div>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 2: CONTROLE DE PEDIDOS                          -->
+        <!-- Mantida como estava                                  -->
+        <!-- ===================================================== -->
+
+        <div class="card" style="margin-bottom: 35px;">
+
+            <h2>📦 Controle de Pedidos e Máquina de Estados</h2>
+
+            <p style="color: #475569; margin-bottom: 20px;">
+                Altere o status dos pedidos conforme o fluxo
+                operacional da livraria.
+            </p>
+
+
+            <form onsubmit="consultarPedidoAdmin(event)" style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
+                <input id="filtro-pedido-admin" type="text" placeholder="Consultar pedido por número ou cliente..." style="flex:1; min-width:220px; margin:0;" required>
+                <button type="submit" style="width:auto; padding:9px 20px; margin:0;">Consultar</button>
+            </form>
+            <button type="button" id="btn-pedidos-todos" onclick="alternarTabelaAdmin('pedidos')" style="width:auto; padding:9px 16px; background:#475569; margin-bottom:12px;">Expandir todos os pedidos</button>
+            <p id="mensagem-consulta-pedidos" role="status" style="margin:8px 0;"></p>
+            <div id="resultado-pedidos-admin" style="display:none; overflow-x:auto;">
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID Pedido</th>
+                        <th>Cliente</th>
+                        <th>Valor Total</th>
+                        <th>Status Atual</th>
+                        <th style="text-align: center;">
+                            Ação / Avançar Status
+                        </th>
+                    </tr>
+                </thead>
+
+                <tbody id="tabela-pedidos-admin">
+
+                    <!--
+                        Pedidos continuam utilizando
+                        o funcionamento anterior por enquanto.
+                    -->
+
+                </tbody>
+
+            </table>
+            </div>
+
+        </div>
+
+
+
+        <!-- ===================================================== -->
+        <!-- SEÇÃO 3: GRÁFICO DE ANÁLISE GERENCIAL                -->
+        <!-- Mantida como estava                                  -->
+        <!-- ===================================================== -->
+
+        
+        <!-- RF0055: ANÁLISE DE VENDAS POR CATEGORIA -->
+    <div class="card" style="margin-bottom:35px;">
+
+        <h2>📈 Vendas mensais por categoria</h2>
+
+        <p>
+        Somente pedidos com status
+        <strong>ENTREGUE</strong>.
+        Valores dos produtos, sem frete.
+        </p>
+
+        <div style="
+            display:flex;
+         flex-wrap:wrap;
+         gap:15px;
+            align-items:end;
+          margin-bottom:16px;
+         ">
+
+         <label>
+            Data inicial
+            <input
+                type="date"
+                id="grafico-data-inicio"
+                value="2026-01-01">
+         </label>
+
+         <label>
+            Data final
+            <input
+                type="date"
+                id="grafico-data-fim"
+                value="2026-12-31">
+         </label>
+
+         <button
+            type="button"
+            onclick="gerarGraficoGerencialAdmin()"
+            style="width:auto;padding:12px 20px;">
+            Gerar / Atualizar gráfico
+         </button>
+
+        </div>
+
+        <p id="grafico-mensagem" role="status">
+        Escolha o período e clique em
+        Gerar / Atualizar gráfico.
+        </p>
+
+      <div style="height:400px;position:relative;">
+        <canvas
+            id="grafico-vendas-categoria"
+            aria-label="Gráfico de linhas de vendas mensais por categoria"
+            role="img">
+        </canvas>
+     </div>
+
+ </div>
+
+
+</main>
+
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT                                                -->
+<!-- ========================================================= -->
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+<script src="/js/script.js?v=7"></script>
+
+<script>
+    function alternarTabelaAdmin(tipo) {
+        const bloco = document.getElementById(`resultado-${tipo}-admin`);
+        const botao = document.getElementById(`btn-${tipo}-todos`);
+        const abrindo = bloco.style.display === 'none';
+        bloco.style.display = abrindo ? 'block' : 'none';
+        botao.textContent = abrindo
+            ? `Recolher ${tipo === 'clientes' ? 'clientes' : 'pedidos'}`
+            : `Expandir todos os ${tipo}`;
+        if (tipo === 'pedidos' && abrindo) {
+            document.querySelectorAll('#tabela-pedidos-admin tr').forEach(l => l.style.display = '');
+            document.getElementById('mensagem-consulta-pedidos').textContent = '';
+        }
+    }
+
+    async function consultarPedidoAdmin(event) {
+        event.preventDefault();
+        const termo = document.getElementById('filtro-pedido-admin').value.trim().toLocaleLowerCase('pt-BR');
+        const bloco = document.getElementById('resultado-pedidos-admin');
+        const mensagem = document.getElementById('mensagem-consulta-pedidos');
+        if (!termo) return;
+        // Reconsulta a API antes de filtrar, para obter os pedidos atualizados.
+        await carregarPedidosAdmin();
+        const linhas = [...document.querySelectorAll('#tabela-pedidos-admin tr')];
+        let encontrados = 0;
+        linhas.forEach(linha => {
+            const celulas = linha.querySelectorAll('td');
+            const id = celulas[0]?.textContent.trim().replace(/^#/, '').toLocaleLowerCase('pt-BR') || '';
+            const cliente = celulas[1]?.textContent.toLocaleLowerCase('pt-BR') || '';
+            const corresponde = id === termo.replace(/^#/, '') || cliente.includes(termo);
+            linha.style.display = corresponde ? '' : 'none';
+            if (corresponde) encontrados++;
+        });
+        bloco.style.display = 'block';
+        mensagem.textContent = encontrados ? `${encontrados} pedido(s) encontrado(s).` : 'Nenhum pedido encontrado.';
+        document.getElementById('btn-pedidos-todos').textContent = 'Expandir todos os pedidos';
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+    const termoCliente = document.getElementById('filtro-cliente-admin')?.value?.trim();
+    if (termoCliente) {
+        document.getElementById('resultado-clientes-admin').style.display = 'block';
+    }
+});
+</script>
+
+
+</body>
+
+</html>

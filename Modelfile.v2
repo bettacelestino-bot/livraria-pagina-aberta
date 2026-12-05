@@ -1,0 +1,4 @@
+FROM ./livraria-ia-v2-q4.gguf
+PARAMETER temperature 0.2
+PARAMETER num_predict 512
+PARAMETER num_ctx 4096

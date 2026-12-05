@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Cliente — Livraria Página Aberta</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body onload="carregarTelaPerfilCliente()">
+
+<header>
+    <h1>👤 Painel Exclusivo do Cliente</h1>
+
+    <nav style="display: flex; gap: 20px; align-items: center;">
+        <a th:href="@{/}">Vitrine</a>
+        <a th:href="@{/carrinho}">Carrinho</a>
+
+        <a href="#"
+           onclick="localStorage.removeItem('clienteLogado'); window.location.href='/';"
+           style="color: #fca5a5;">
+            Sair / Logout
+        </a>
+    <a href="/chatbot">Assistente IA</a>
+        </nav>
+</header>
+
+
+<main class="container"
+      style="max-width: 900px; margin: 30px auto;">
+
+
+    <!-- ===================================================== -->
+    <!-- MENSAGENS -->
+    <!-- ===================================================== -->
+
+    <div th:if="${mensagem}"
+         th:text="${mensagem}"
+         style="
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            font-weight: bold;">
+    </div>
+
+
+    <div th:if="${erro}"
+         th:text="${erro}"
+         style="
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            font-weight: bold;">
+    </div>
+
+
+
+    <!-- ===================================================== -->
+    <!-- 1. DADOS CADASTRAIS -->
+    <!-- ===================================================== -->
+
+    <section style="
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 25px;">
+
+        <h3 style="color: #1e3a8a; margin-bottom: 15px;">
+            ⚙️ Meus Dados Cadastrais
+        </h3>
+
+
+        <form onsubmit="salvarAlteracoesPerfil(event)">
+
+            <div style="
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin-bottom: 15px;">
+
+
+                <div>
+
+                    <label>Nome Completo:</label>
+
+                    <input
+                        type="text"
+                        id="perfil-nome"
+                        th:value="${cliente.nome}"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;"
+                        required>
+
+                </div>
+
+
+                <div>
+
+                    <label>E-mail (Identificador):</label>
+
+                    <input
+                        type="email"
+                        id="perfil-email"
+                        th:value="${cliente.email}"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;"
+                        disabled>
+
+                </div>
+
+
+                <div>
+
+                    <label>CPF:</label>
+
+                    <input
+                        type="text"
+                        id="perfil-cpf"
+                        th:value="${cliente.cpf}"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;">
+
+                </div>
+
+
+                <div>
+
+                    <label>Telefone:</label>
+
+                    <input
+                        type="text"
+                        id="perfil-telefone"
+                        th:value="${cliente.telefone}"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;">
+
+                </div>
+
+
+                <div>
+
+                    <label>Gênero:</label>
+
+                    <select
+                        id="perfil-genero"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;">
+
+                        <option
+                            value="Feminino"
+                            th:selected="${cliente.genero == 'Feminino'}">
+                            Feminino
+                        </option>
+
+                        <option
+                            value="Masculino"
+                            th:selected="${cliente.genero == 'Masculino'}">
+                            Masculino
+                        </option>
+
+                        <option
+                            value="Outro"
+                            th:selected="${cliente.genero == 'Outro'}">
+                            Outro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div>
+
+                    <label>Data de Nascimento:</label>
+
+                    <input
+                        type="date"
+                        id="perfil-nascimento"
+                        th:value="${cliente.dataNascimento}"
+                        style="
+                            width:100%;
+                            padding:10px;
+                            box-sizing:border-box;">
+
+                </div>
+
+            </div>
+
+
+            <div style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                margin-top:20px;">
+
+                <button
+                    type="submit"
+                    style="
+                        background:#16a34a;
+                        color:white;
+                        padding:10px 20px;
+                        border:none;
+                        border-radius:6px;
+                        cursor:pointer;
+                        font-weight:bold;">
+
+                    Salvar Alterações
+
+                </button>
+
+
+                <button
+                    type="button"
+                    onclick="inativarMinhaConta()"
+                    style="
+                        background:#dc2626;
+                        color:white;
+                        padding:10px 20px;
+                        border:none;
+                        border-radius:6px;
+                        cursor:pointer;
+                        font-weight:bold;">
+
+                    Inativar Minha Conta
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+
+    <!-- ===================================================== -->
+    <!-- 2. ENDEREÇOS DE ENTREGA -->
+    <!-- ===================================================== -->
+
+    <section style="
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        border:1px solid #cbd5e1;
+        margin-bottom:25px;">
+
+
+        <h3 style="
+            color:#1e3a8a;
+            margin-bottom:15px;">
+
+            📍 Meus Endereços de Entrega
+
+        </h3>
+
+
+        <!-- LISTA ENDEREÇOS EXISTENTES -->
+
+        <div th:if="${#lists.isEmpty(enderecos)}"
+             style="
+                padding:12px;
+                margin-bottom:15px;
+                background:#f8fafc;
+                border-radius:6px;">
+
+            Nenhum endereço cadastrado.
+
+        </div>
+
+
+        <div th:each="endereco : ${enderecos}"
+             style="
+                padding:15px;
+                margin-bottom:10px;
+                background:#f8fafc;
+                border:1px solid #cbd5e1;
+                border-radius:6px;">
+
+
+            <strong
+                style="color:#1e3a8a;"
+                th:text="${endereco.nomeEndereco}">
+
+                Endereço
+
+            </strong>
+
+
+            <span
+                th:if="${endereco.tipoEndereco != null}"
+                th:text="' (' + ${endereco.tipoEndereco} + ')'">
+            </span>
+
+
+            <br><br>
+
+
+            <span th:text="${endereco.tipoLogradouro
+                            + ' '
+                            + endereco.logradouro
+                            + ', '
+                            + endereco.numero}">
+            </span>
+
+
+            <br>
+
+
+            <span th:text="${endereco.bairro
+                            + ' - '
+                            + endereco.cidade
+                            + '/'
+                            + endereco.estado}">
+            </span>
+
+
+            <br>
+
+
+            <span th:text="${'CEP: ' + endereco.cep}">
+            </span>
+
+
+            <br>
+
+
+            <span th:text="${endereco.pais}">
+            </span>
+
+
+        </div>
+
+
+
+        <hr style="margin:25px 0;">
+
+
+
+<!-- ================================================= -->
+<!-- ADICIONAR NOVO ENDEREÇO -->
+<!-- ================================================= -->
+
+<details class="endereco-retratil">
+
+    <summary id="novo-endereco">
+        ➕ Adicionar Novo Endereço de Entrega
+    </summary>
+
+    <div class="conteudo-endereco">
+
+        <form
+            th:action="@{/clientes/{id}/enderecos/entrega(id=${cliente.id})}"
+            method="post">
+
+            <div class="grade-endereco">
+
+                <div class="campo-endereco">
+                    <label>Identificação do endereço:</label>
+                    <input type="text" name="nomeEndereco"
+                           placeholder="Ex: Minha Casa, Trabalho, Casa da Mãe"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Tipo de Residência:</label>
+                    <input type="text" name="tipoResidencia"
+                           placeholder="Ex: Casa, Apartamento, Comercial"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Tipo de Logradouro:</label>
+                    <input type="text" name="tipoLogradouro"
+                           placeholder="Ex: Rua, Avenida, Praça"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Logradouro:</label>
+                    <input type="text" name="logradouro"
+                           placeholder="Nome da rua ou avenida"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Número:</label>
+                    <input type="text" name="numero"
+                           placeholder="Número"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Bairro:</label>
+                    <input type="text" name="bairro"
+                           placeholder="Bairro"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>CEP:</label>
+                    <input type="text" name="cep"
+                           placeholder="CEP"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Cidade:</label>
+                    <input type="text" name="cidade"
+                           placeholder="Cidade"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>Estado:</label>
+                    <input type="text" name="estado"
+                           placeholder="UF"
+                           maxlength="2"
+                           required>
+                </div>
+
+                <div class="campo-endereco">
+                    <label>País:</label>
+                    <input type="text" name="pais"
+                           value="Brasil"
+                           required>
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn-salvar-endereco">
+                Adicionar Endereço de Entrega
+            </button>
+
+        </form>
+
+    </div>
+
+</details>
+
+</section>
+
+
+
+    <!-- ===================================================== -->
+<!-- 3. CARTÕES -->
+<!-- ===================================================== -->
+
+<section style="
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    border:1px solid #cbd5e1;
+    margin-bottom:25px;">
+
+    <h3 style="
+        color:#1e3a8a;
+        margin-bottom:15px;">
+        💳 Meus Cartões de Crédito
+    </h3>
+
+    <!-- Cartões cadastrados -->
+    <div id="lista-cartoes-cliente"
+         style="margin-bottom:20px;">
+    </div>
+
+    <h4 style="
+        color:#1e3a8a;
+        margin-bottom:15px;">
+        ➕ Adicionar Novo Cartão
+    </h4>
+
+    <!-- Cadastro real no backend -->
+    <form th:action="@{/clientes/{id}/cartoes(id=${cliente.id})}"
+          method="post">
+
+        <label style="font-weight:bold; display:block; margin-bottom:5px;">
+            Número do Cartão:
+        </label>
+
+        <input
+            type="text"
+            name="numeroCartao"
+            placeholder="Ex: 5555 5555 5555 4444"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin-bottom:12px;
+                border:1px solid #cbd5e1;
+                border-radius:6px;
+                box-sizing:border-box;">
+
+        <label style="font-weight:bold; display:block; margin-bottom:5px;">
+            Nome Impresso no Cartão:
+        </label>
+
+        <input
+            type="text"
+            name="nomeImpresso"
+            placeholder="Ex: MARIA TESTE SELENIUM"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin-bottom:12px;
+                border:1px solid #cbd5e1;
+                border-radius:6px;
+                box-sizing:border-box;">
+
+        <label style="font-weight:bold; display:block; margin-bottom:5px;">
+            Bandeira:
+        </label>
+
+        <select
+            name="bandeira"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin-bottom:12px;
+                border:1px solid #cbd5e1;
+                border-radius:6px;
+                box-sizing:border-box;
+                background:white;">
+
+            <option value="">Selecione a bandeira</option>
+            <option value="Visa">Visa</option>
+            <option value="Mastercard">Mastercard</option>
+
+        </select>
+
+        <label style="font-weight:bold; display:block; margin-bottom:5px;">
+            Código de Segurança (CVV):
+        </label>
+
+        <input
+            type="text"
+            name="cvv"
+            maxlength="4"
+            placeholder="Ex: 123"
+            required
+            style="
+                width:100%;
+                padding:10px;
+                margin-bottom:15px;
+                border:1px solid #cbd5e1;
+                border-radius:6px;
+                box-sizing:border-box;">
+
+        <button
+            type="submit"
+            style="
+                background:#2563eb;
+                color:white;
+                border:none;
+                padding:10px 20px;
+                border-radius:6px;
+                cursor:pointer;
+                font-weight:bold;
+                display:block;
+                width:100%;">
+
+            Adicionar Cartão
+
+        </button>
+
+    </form>
+
+</section>
+
+
+
+    <!-- ===================================================== -->
+    <!-- 4. CUPONS -->
+    <!-- ===================================================== -->
+
+    <section style="
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        border:1px solid #cbd5e1;
+        margin-bottom:25px;">
+
+        <h3 style="
+            color:#1e3a8a;
+            margin-bottom:15px;">
+
+            🎟️ Meus Cupons Disponíveis
+
+        </h3>
+
+        <div id="lista-cupons-cliente"></div>
+
+    </section>
+
+
+
+    <!-- ===================================================== -->
+    <!-- 5. PEDIDOS -->
+    <!-- ===================================================== -->
+
+    <section style="
+        background:white;
+        padding:25px;
+        border-radius:12px;
+        border:1px solid #cbd5e1;">
+
+        <h3 style="
+            color:#1e3a8a;
+            margin-bottom:15px;">
+
+            📦 Meus Pedidos Realizados
+
+        </h3>
+
+       <div id="lista-pedidos-cliente">
+
+    <p th:if="${pedidos == null or #lists.isEmpty(pedidos)}">
+        Nenhum pedido realizado até o momento.
+    </p>
+
+    <div th:each="pedido : ${pedidos}"
+         style="
+            border:1px solid #cbd5e1;
+            border-radius:8px;
+            padding:15px;
+            margin-bottom:12px;
+            background:#f8fafc;">
+
+        <p>
+            <strong>Pedido nº:</strong>
+            <span th:text="${pedido.id}"></span>
+        </p>
+
+        <p>
+            <strong>Data:</strong>
+            <span th:text="${#temporals.format(pedido.dataPedido, 'dd/MM/yyyy HH:mm')}"></span>
+        </p>
+
+        <p>
+            <strong>Valor total:</strong>
+            R$ <span th:text="${#numbers.formatDecimal(pedido.valorTotal, 1, 2)}"></span>
+        </p>
+
+        <p>
+            <strong>Valor pago nos cartões:</strong>
+            R$ <span th:text="${#numbers.formatDecimal(pedido.valorPago != null ? pedido.valorPago : 0, 1, 2)}"></span>
+        </p>
+
+        <p>
+            <strong>Desconto dos cupons:</strong>
+            R$ <span th:text="${#numbers.formatDecimal(pedido.valorCupons != null ? pedido.valorCupons : 0, 1, 2)}"></span>
+        </p>
+
+        <p>
+            <strong>Status:</strong>
+            <span th:text="${pedido.status}"
+                  style="color:#15803d;font-weight:bold;"></span>
+        </p>
+        <div th:if="${pedido.status == 'ENTREGUE'}" style="margin-top:12px;">
+            <button type="button" th:attr="onclick=|abrirTrocaPedido(${pedido.id}, ${cliente.id})|"
+                    style="width:auto;padding:9px 15px;background:#1d4ed8;">
+                Solicitar troca de livros
+            </button>
+            <div th:id="|troca-pedido-${pedido.id}|" style="margin-top:10px;"></div>
+        </div>
+        <p th:if="${pedido.status == 'EM TROCA'}">Troca solicitada. Aguardando análise.</p>
+        <p th:if="${pedido.trocaAutorizadaEm != null or pedido.status == 'TROCA AUTORIZADA'}"
+           class="notificacao-troca" role="status" th:attr="data-pedido-id=${pedido.id}">
+            Sua troca foi autorizada. Consulte o status do pedido para acompanhar o recebimento.
+        </p>
+        <p th:if="${pedido.status == 'TROCADO'}">Troca concluída. Consulte seus cupons.</p>
+        <p th:if="${pedido.status == 'TROCA NEGADA'}">Solicitação de troca não autorizada.</p>
+
+
+    </div>
+
+</div>
+
+    </section>
+
+
+</main>
+
+
+<script src="/js/script.js?v=2"></script>
+
+</body>
+</html>

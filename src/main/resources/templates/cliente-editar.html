@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria Página Aberta - Alterar Cliente</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Livraria Página Aberta</h1>
+
+        <nav style="display: flex; gap: 20px; align-items: center;">
+            <a href="/dashboard">Voltar ao Painel ADM</a>
+            <a href="/">Vitrine</a>
+        </nav>
+    </header>
+
+
+    <main class="container">
+
+        <div class="card">
+
+            <h2>✏️ Alterar Cliente</h2>
+
+            <p style="color: #475569; margin-bottom: 20px;">
+                Altere os dados cadastrais do cliente.
+            </p>
+
+
+            <!-- ================================================= -->
+            <!-- RF0022 - ALTERAÇÃO DE CLIENTE                     -->
+            <!-- ================================================= -->
+
+            <form th:action="@{/dashboard/clientes/editar/{id}(id=${cliente.id})}"
+                  method="post">
+
+                <!-- NOME -->
+                <label for="editar-nome">
+                    Nome:
+                </label>
+
+                <input type="text"
+                       id="editar-nome"
+                       name="nome"
+                       th:value="${cliente.nome}"
+                       required>
+
+
+                <!-- E-MAIL -->
+                <label for="editar-email">
+                    E-mail:
+                </label>
+
+                <input type="email"
+                       id="editar-email"
+                       name="email"
+                       th:value="${cliente.email}"
+                       required>
+
+
+                <!-- CPF - somente visualização -->
+                <label for="editar-cpf">
+                    CPF:
+                </label>
+
+                <input type="text"
+                       id="editar-cpf"
+                       th:value="${cliente.cpf}"
+                       disabled>
+
+
+                <!-- TELEFONE -->
+                <label for="editar-telefone">
+                    Telefone:
+                </label>
+
+                <input type="text"
+                       id="editar-telefone"
+                       name="telefone"
+                       th:value="${cliente.telefone}">
+
+
+                <!-- GÊNERO -->
+                <label for="editar-genero">
+                    Gênero:
+                </label>
+
+                <select id="editar-genero"
+                        name="genero">
+
+                    <option value="">
+                        Selecione...
+                    </option>
+
+                    <option value="Feminino"
+                            th:selected="${cliente.genero == 'Feminino'}">
+                        Feminino
+                    </option>
+
+                    <option value="Masculino"
+                            th:selected="${cliente.genero == 'Masculino'}">
+                        Masculino
+                    </option>
+
+                    <option value="Outro"
+                            th:selected="${cliente.genero == 'Outro'}">
+                        Outro
+                    </option>
+
+                </select>
+
+
+                <!-- DATA DE NASCIMENTO -->
+                <label for="editar-nascimento">
+                    Data de Nascimento:
+                </label>
+
+                <input type="date"
+                       id="editar-nascimento"
+                       name="dataNascimento"
+                       th:value="${cliente.dataNascimento}"
+                       required>
+
+
+                <!-- BOTÕES -->
+                <div style="display: flex;
+                            gap: 15px;
+                            margin-top: 25px;">
+
+                    <button type="submit"
+                            id="btn-salvar-alteracao">
+                        Salvar Alterações
+                    </button>
+
+                    <a href="/dashboard"
+                       style="display: inline-block;
+                              padding: 12px 20px;
+                              text-decoration: none;
+                              border-radius: 6px;
+                              background: #64748b;
+                              color: white;
+                              font-weight: bold;">
+                        Cancelar
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

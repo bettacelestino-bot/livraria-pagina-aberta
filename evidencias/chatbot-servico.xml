@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.livraria.sistema.service.ChatbotServiceTest" time="14.162" tests="20" errors="0" skipped="0" failures="0">
+  <testcase name="recusaForaDoContexto(String, Intencao)[1]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.877">
+  </testcase>
+  <testcase name="recusaForaDoContexto(String, Intencao)[2]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.045" />
+  <testcase name="personalizaPerfisComHistoricoAmploMesmoSemAssuntoNaClassificacao" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.476" />
+  <testcase name="ordenaUsandoFeedbackEIgnoraContextoLegado" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.066" />
+  <testcase name="aceitaSomenteIdsPermitidosEReconfirmaEstoque" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.033" />
+  <testcase name="pesquisa(Campo, String, String, String)[1]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.047" />
+  <testcase name="pesquisa(Campo, String, String, String)[2]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.029" />
+  <testcase name="pesquisa(Campo, String, String, String)[3]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.018" />
+  <testcase name="respondeComConteudoVerificadoEIndicaQuandoNaoHaSinopse" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.099" />
+  <testcase name="analisaOsDezesseisTitulosSemFiltroLiteral(Intencao, String, String, String)[1]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.142" />
+  <testcase name="analisaOsDezesseisTitulosSemFiltroLiteral(Intencao, String, String, String)[2]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.094" />
+  <testcase name="analisaOsDezesseisTitulosSemFiltroLiteral(Intencao, String, String, String)[3]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.082" />
+  <testcase name="analisaOsDezesseisTitulosSemFiltroLiteral(Intencao, String, String, String)[4]" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.05" />
+  <testcase name="informaQuandoTituloNaoExiste" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.028" />
+  <testcase name="sugereTemasQuandoSaoPedidosSemConsultarEstoque" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.008" />
+  <testcase name="registraFeedbackPositivoENegativoDaRecomendacaoSemBanco" classname="com.livraria.sistema.service.ChatbotServiceTest" time="3.973">
+  </testcase>
+  <testcase name="aceitaNenhumaCorrespondenciaSemForcarRecomendacao" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.019" />
+  <testcase name="recomendacaoExplicitaPorTituloNaoConsultaCompras" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.016" />
+  <testcase name="emergenciaFuncionaMesmoSemApi" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.007" />
+  <testcase name="personalizaDoisClientesEUsaComprasValidasSemEnviarPerfilBruto" classname="com.livraria.sistema.service.ChatbotServiceTest" time="0.038" />
+</testsuite>

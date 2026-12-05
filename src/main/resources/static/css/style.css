@@ -1,0 +1,335 @@
+/* ==========================================
+   CONFIGURAÇÕES GLOBAIS E CORES VIVAS
+   ========================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 18px !important;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    color: #0f172a;
+    line-height: 1.6;
+    font-size: 1.15rem !important;
+}
+
+/* Cabeçalho vibrante e moderno */
+header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #ffffff;
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 15px rgba(37, 99, 235, 0.3);
+}
+
+header h1 {
+    font-size: 2rem !important;
+    color: #facc15 !important;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+header nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+header nav a {
+    color: #ffffff !important;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.2rem !important;
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: #facc15 !important;
+}
+
+/* Containers Amplo e Expandidos */
+.container, main, .admin-container {
+    max-width: 1300px !important;
+    width: 94% !important;
+    margin: 40px auto !important;
+    padding: 0 10px;
+}
+
+/* Cards e Blocos Largos */
+.card, .login-box, .cad-box, .carrinho-wrapper, .card-perfil, .admin-section {
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+    margin-bottom: 35px;
+    width: 100% !important;
+}
+
+/* Títulos marcantes */
+h2 {
+    font-size: 2rem !important;
+    color: #1e3a8a;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+h3, h4 {
+    font-size: 1.5rem !important;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* Rótulos e Inputs */
+label {
+    font-weight: 800;
+    font-size: 1.15rem !important;
+    color: #1e3a8a;
+    display: block;
+    margin-bottom: 8px;
+    margin-top: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 16px 18px !important;
+    border: 2px solid #94a3b8;
+    border-radius: 12px;
+    font-size: 1.2rem !important;
+    background-color: #f8fafc;
+    font-weight: 600;
+}
+
+#grafico-opcoes-categorias label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+#grafico-opcoes-categorias input[type="checkbox"] {
+    flex-shrink: 0;
+    width: auto;
+    margin: 0;
+    padding: 0 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2);
+}
+
+/* Botões */
+button, .btn-acao, .btn-entrar, .btn-salvar, .btn-finalizar {
+    background: linear-gradient(135deg, #16a34a, #15803d);
+    color: white !important;
+    border: none;
+    padding: 16px 28px !important;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 1.25rem !important;
+    width: 100%;
+    margin-top: 25px;
+    box-shadow: 0 6px 15px rgba(22, 163, 74, 0.35);
+    text-align: center;
+    transition: all 0.2s;
+}
+
+button:hover, .btn-salvar:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.btn-perigo, .btn-inativar, .btn-sair {
+    background: linear-gradient(135deg, #dc2626, #b91c1c) !important;
+    box-shadow: 0 6px 15px rgba(220, 38, 38, 0.35) !important;
+}
+
+/* Tabelas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid #cbd5e1;
+}
+
+th, td {
+    padding: 18px 22px !important;
+    text-align: left;
+    border-bottom: 2px solid #f1f5f9;
+    font-size: 1.15rem !important;
+}
+
+th {
+    background-color: #1e3a8a;
+    color: #ffffff !important;
+    font-weight: 800;
+}
+
+
+/* ==========================================
+   VITRINE DE LIVROS
+   Regras específicas para não alterar
+   os demais cards do sistema
+   ========================================== */
+
+.grid-livros {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    align-items: stretch !important;
+}
+
+/* Card do livro */
+.grid-livros .card {
+    height: 365px !important;
+    min-height: 365px !important;
+    padding: 8px !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    flex-direction: column !important;
+
+    background: #ffffff !important;
+    border: 1px solid #dbe3ee !important;
+    border-top: 3px solid #2563eb !important;
+    border-radius: 8px !important;
+
+    text-align: center !important;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Área reservada para a capa */
+.grid-livros .card > div:first-child {
+    height: 155px !important;
+    min-height: 155px !important;
+    margin: 0 0 2px 0 !important;
+    padding: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Imagem da capa */
+.grid-livros .card img {
+    height: 150px !important;
+    width: auto !important;
+    max-width: 95% !important;
+    object-fit: contain !important;
+}
+
+/* Informações do livro */
+.grid-livros .card > div:nth-child(2) {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* Título */
+.grid-livros .card h3 {
+    min-height: 34px !important;
+    margin: 2px 0 3px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 0.9rem !important;
+    line-height: 1.1 !important;
+}
+
+/* Autor e categoria */
+.grid-livros .card p {
+    margin: 1px 0 !important;
+    font-size: 0.70rem !important;
+    line-height: 1.1 !important;
+}
+
+/* Preço */
+.grid-livros .card p:last-child {
+    margin: 5px 0 3px !important;
+    font-size: 0.98rem !important;
+    line-height: 1.05 !important;
+}
+
+/* Botão menor e alinhado */
+.grid-livros .card button {
+    width: 100% !important;
+    height: 30px !important;
+    min-height: 30px !important;
+
+    margin: 3px 0 0 !important;
+    padding: 2px 6px !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    font-size: 0.72rem !important;
+    line-height: 1 !important;
+    border-radius: 5px !important;
+}
+
+/* Ajuste visual da vitrine para seleção de quantidade */
+.grid-livros .card > div:first-child {
+    height: 145px !important;
+    min-height: 145px !important;
+    margin-bottom: 0 !important;
+}
+
+.grid-livros .card img {
+    height: 140px !important;
+}
+
+.grid-livros .card h3 {
+    min-height: 25px !important;
+    margin: 1px 0 1px !important;
+}
+
+.grid-livros .card p {
+    margin: 0 !important;
+    line-height: 1.05 !important;
+}
+
+.grid-livros .card p:last-child {
+    margin: 3px 0 2px !important;
+}
+
+.grid-livros .card button {
+    height: 34px !important;
+    min-height: 34px !important;
+    margin-top: 5px !important;
+    font-size: 0.78rem !important;
+    font-weight: bold !important;
+}
+
+/* Responsividade */
+@media (max-width: 900px) {
+    .grid-livros {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .grid-livros {
+        grid-template-columns: 1fr !important;
+    }
+}

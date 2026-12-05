@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Livraria Página Aberta - Login</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <style>
+        .login-wrapper { display: flex; justify-content: center; align-items: center; height: 75vh; }
+        .login-box { width: 100%; max-width: 420px; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Livraria Página Aberta</h1>
+        <nav>
+            <a href="index.html">Vitrine</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div class="login-wrapper">
+            <div class="login-box">
+                <h2>Acesso ao Sistema</h2>
+                <div class="form-group">
+                 <label>E-mail:</label>
+                 <input type="email" id="email-login" placeholder="seu@email.com" autocomplete="off">
+             </div>
+
+                <div class="form-group">
+                <label>Senha:</label>
+                <input type="password" id="senha-login" placeholder="••••••••" autocomplete="new-password">
+             </div>
+                <button class="btn-entrar" onclick="fazerLogin()">Entrar</button>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    Ainda não tem cadastro? <a href="cadastro.html" style="color: #059669; font-weight: 800; text-decoration: none;">Cadastre-se</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../static/js/script.js"></script>
+    <script>
+        // Limpa a sessão anterior ao abrir a tela de login
+        localStorage.removeItem('usuarioLogado');
+    </script>
+</body>
+</html>

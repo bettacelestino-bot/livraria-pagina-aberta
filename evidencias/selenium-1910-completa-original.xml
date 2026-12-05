@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="464.068" tests="11" errors="0" skipped="2" failures="0">
+  <testcase name="compraUmCartao" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="38.928">
+  </testcase>
+  <testcase name="doisCartoesMinimo" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="60.288">
+  </testcase>
+  <testcase name="promocionalMenosDeDez" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="0.0">
+    <skipped type="org.opentest4j.TestAbortedException">org.opentest4j.TestAbortedException: Assumption failed: Nao existe cupom adequado na base de testes</skipped>
+  </testcase>
+  <testcase name="cupomMaiorQueCompra" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="0.0">
+    <skipped type="org.opentest4j.TestAbortedException">org.opentest4j.TestAbortedException: Assumption failed: Nao existe cupom de troca superior ao total</skipped>
+  </testcase>
+  <testcase name="pagamentoReprovado" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="36.469">
+  </testcase>
+  <testcase name="expiracaoCarrinho" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="128.78">
+  </testcase>
+  <testcase name="fluxoAdministrador" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="23.423">
+  </testcase>
+  <testcase name="impedirTrocaAntesEntrega" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="3.533">
+  </testcase>
+  <testcase name="trocaParcialEIntegral" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="52.471">
+  </testcase>
+  <testcase name="fluxoTroca" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="25.409">
+  </testcase>
+  <testcase name="reutilizarCupomTroca" classname="com.livraria.sistema.Entrega20261019GerenciarVendasSeleniumTest" time="35.56">
+  </testcase>
+</testsuite>
