@@ -54,12 +54,35 @@ Thumbs.db
 .DS_Store
 
 # Treinamento anterior mantido na máquina
-/livraria_lora/
-/livraria_lora_v2/
-/treinamento_dados/
+/livraria_lora/*
+/livraria_lora_v2/*
+/treinamento_dados/*
+!/treinamento_dados/20261122_213855_263276/
+!/treinamento_dados/20261122_214752_580024/
+!/treinamento_dados/20261122_215844_256756/
+/treinamento_dados/*/*
 /feedback_revisado.jsonl
 *.gguf
 *.safetensors
 *.pt
 *.pth
 *.ckpt
+
+# Evidências revisadas dos experimentos Qwen
+!/livraria_lora/README.md
+!/livraria_lora/adapter_config.json
+!/livraria_lora/historico_treinamento.json
+!/livraria_lora/metricas_treinamento.json
+!/livraria_lora/added_tokens.json
+!/livraria_lora/special_tokens_map.json
+!/livraria_lora/tokenizer_config.json
+!/livraria_lora_v2/README.md
+!/livraria_lora_v2/adapter_config.json
+!/livraria_lora_v2/adapter_model.safetensors
+!/livraria_lora_v2/dataset_treinamento.jsonl
+!/livraria_lora_v2/historico_treinamento.json
+!/livraria_lora_v2/metricas_treinamento.json
+!/livraria_lora_v2/added_tokens.json
+!/livraria_lora_v2/special_tokens_map.json
+!/livraria_lora_v2/tokenizer_config.json
+!/treinamento_dados/*/relatorio_publicavel.json

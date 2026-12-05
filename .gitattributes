@@ -1,0 +1,2 @@
+# Preserve o SHA-256 registrado para o corpus efetivamente usado na v2.
+/livraria_lora_v2/dataset_treinamento.jsonl -text whitespace=cr-at-eol

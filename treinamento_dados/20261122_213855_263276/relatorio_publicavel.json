@@ -1,0 +1,15 @@
+{
+  "data": "2026-11-22T21:38:57.735687",
+  "linhas_vendas": 26,
+  "clientes_com_vendas": 12,
+  "livros_catalogo": 16,
+  "feedback_positivo": 1,
+  "feedback_negativo": 1,
+  "exemplos_total": 11,
+  "exemplos_por_origem": {
+    "vendas_regra_heuristica": 11
+  },
+  "sha256_dataset": "79bd8f508dd3b83e10e7416842eda1d095792acfdffdf0dba11f553dd17ccaeb",
+  "feedbacks_revisados": 0,
+  "feedbacks_pendentes": 2
+}

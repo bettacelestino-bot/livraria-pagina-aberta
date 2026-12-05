@@ -176,7 +176,7 @@ mvn '-Dtest=OpenAiResponsesTest#contratoRealComUmaPerguntaSintetica' '-Dchatbot.
 
 O projeto começou com Qwen2.5-1.5B-Instruct ajustado por LoRA. A versão v2 documentou 14 exemplos, três épocas e 42 passos, com feedback revisado. O Ollama servia localmente o GGUF Q4. Essa arquitetura permitia testes offline, mas a filtragem textual e as respostas livres podiam recomendar obras pouco pertinentes e não validavam estoque ou títulos antes de exibir a resposta.
 
-Na migração para OpenAI, o modelo passou a interpretar a intenção e selecionar IDs em JSON. O Java valida os IDs, consulta o SQL Server e monta a resposta com dados do catálogo. Recomendações abertas usam compras, preferências declaradas e feedback; compras antigas influenciam a prioridade sem excluir automaticamente títulos. A aplicação usa inferência, sem treinamento na API. Os adaptadores, o GGUF, os Modelfiles e os conjuntos de dados do experimento anterior foram mantidos localmente. O [relatório da migração](RELATORIO_CHATBOT_OPENAI.md) descreve o histórico da implementação.
+Na migração para OpenAI, o modelo passou a interpretar a intenção e selecionar IDs em JSON. O Java valida os IDs, consulta o SQL Server e monta a resposta com dados do catálogo. Recomendações abertas usam compras, preferências declaradas e feedback; compras antigas influenciam a prioridade sem excluir automaticamente títulos. A aplicação usa inferência, sem treinamento na API. As [evidências Qwen](evidencias/qwen/README.md) incluem métricas, configurações, dataset revisado e adaptador LoRA v2. O [relatório da migração](RELATORIO_CHATBOT_OPENAI.md) descreve o histórico da implementação.
 
 ## Resultados e evidências
 
@@ -197,4 +197,4 @@ Os relatórios públicos em [evidências](evidencias/README.md) preservam result
 - O cenário antigo que muda um pedido para entregue durante a análise do gráfico também está desativado. A validação do período fixo não modifica pedidos.
 - O pagamento é um simulador acadêmico e os cartões devem ser inventados. Use somente a carga fictícia em demonstrações públicas.
 - A instalação portátil preserva as vendas e os relacionamentos relevantes, mas não replica conversas, credenciais, dados pessoais, objetos auxiliares de teste nem logins da instância. Esses elementos do banco original ficam no backup privado, quando presentes.
-- A pasta `entrega-local/`, o `target/`, os perfis do navegador e o treinamento anterior ficam fora do Git. Confira novamente o conteúdo staged na cópia que tiver repositório Git. Ao transferir a entrega, compartilhe o SQL portátil publicamente e trate o backup integral como arquivo privado.
+- A pasta `entrega-local/`, o `target/`, os perfis do navegador, os GGUF e os arquivos brutos de treinamento ficam fora do Git. Ao transferir a entrega, compartilhe o SQL portátil publicamente e trate o backup integral como arquivo privado.
