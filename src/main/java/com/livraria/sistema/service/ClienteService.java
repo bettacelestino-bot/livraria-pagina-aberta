@@ -31,7 +31,7 @@ public class ClienteService {
         Optional.ofNullable(cliente.getEmail()).ifPresent(email -> {
             clienteRepository.findByEmail(email).ifPresent(c -> {
                 if (cliente.getId() == null || !c.getId().equals(cliente.getId())) {
-                    throw new RuntimeException("E-mail já cadastrado no sistema!");
+                    throw new IllegalArgumentException("E-mail já cadastrado no sistema!");
                 }
             });
         });
@@ -40,7 +40,7 @@ public class ClienteService {
         Optional.ofNullable(cliente.getCpf()).ifPresent(cpf -> {
             clienteRepository.findByCpf(cpf).ifPresent(c -> {
                 if (cliente.getId() == null || !c.getId().equals(cliente.getId())) {
-                    throw new RuntimeException("CPF já cadastrado no sistema!");
+                    throw new IllegalArgumentException("CPF já cadastrado no sistema!");
                 }
             });
         });

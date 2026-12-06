@@ -10,6 +10,8 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.interceptor.TransactionAspectSupport;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
@@ -33,9 +35,8 @@ public class ClienteController {
 
     // 1. CONSULTAR / LISTAR CLIENTES (Atende RF0024)
     @GetMapping
-    public String listarClientes(Model model) {
-        model.addAttribute("clientes", clienteService.listarTodos());
-        return "cliente"; // Usa o arquivo cliente.html que está na pasta templates
+    public String listarClientes() {
+        return "redirect:/dashboard";
     }
 
     // 2. EXIBIR FORMULÁRIO DE CADASTRO (Atende RF0021)
@@ -47,6 +48,7 @@ public class ClienteController {
 
     // 3. CADASTRAR OU ALTERAR (Salvar) (Atende RF0021 e RF0022)
     @PostMapping("/salvar")
+    @Transactional
     public String salvarCliente(
         @Valid @ModelAttribute("cliente") Cliente cliente,
         BindingResult result,
@@ -110,9 +112,14 @@ cartaoService.salvar(cartao);
        return "redirect:/clientes/consultar";
 
       } catch (RuntimeException e) {
-            redirectAttributes.addFlashAttribute("erro", e.getMessage());
+            TransactionAspectSupport.currentTransactionStatus().setRollbackOnly();
+            LOG.warn("Falha no cadastro de cliente ({})", e.getClass().getSimpleName());
+            String mensagem = e instanceof IllegalArgumentException
+                    ? e.getMessage()
+                    : "Não foi possível concluir o cadastro. Confira os dados e tente novamente.";
+            redirectAttributes.addFlashAttribute("erro", mensagem);
+            return "redirect:/clientes/novo";
         }
-        return "redirect:/clientes";
     }
     // RF0024 - CONSULTAR CLIENTE PELO E-MAIL
     @GetMapping("/consultar")
@@ -121,7 +128,7 @@ cartaoService.salvar(cartao);
         Model model,
     RedirectAttributes redirectAttributes) {
 
-        Cliente cliente = clienteService.buscarPorEmail(email).orElse(null);
+        Cliente cliente = clienteService.buscarPorEmail(email.trim()).orElse(null);
 
         if (cliente == null) {
         redirectAttributes.addFlashAttribute(
@@ -309,9 +316,13 @@ public org.springframework.http.ResponseEntity<?> adicionarEnderecoCheckout(
 // ==========================================================
 @GetMapping("/api/por-email")
 @ResponseBody
-public Cliente buscarClienteCheckout(@RequestParam("email") String email) {
-
-    return clienteService.buscarPorEmail(email).orElse(null);
+public Map<String, Object> buscarClienteCheckout(@RequestParam("email") String email) {
+    return clienteService.buscarPorEmail(email.trim())
+            .<Map<String, Object>>map(cliente -> Map.of(
+                    "id", cliente.getId(),
+                    "nome", cliente.getNome(),
+                    "email", cliente.getEmail()))
+            .orElseGet(Map::of);
 }
 // ==========================================================
 // LISTAR ENDEREÇOS DO CLIENTE PARA O CHECKOUT

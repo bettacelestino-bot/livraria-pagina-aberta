@@ -17,9 +17,13 @@
         <div class="card" style="max-width: 950px; margin: 0 auto;">
             <h2>Formulário de Registro</h2>
             <p style="margin-bottom: 25px; color: #475569;">Preencha todos os dados obrigatórios para criar sua conta e associar endereços e cartões.</p>
+            <p th:if="${erro}" th:text="${erro}" role="alert" style="color: #b91c1c;"></p>
             
             <!-- Formulário integrado 100% ao Spring MVC e Thymeleaf -->
             <form th:action="@{/clientes/salvar}" th:object="${cliente}" method="post">
+                <ul th:if="${#fields.hasErrors('*')}" role="alert" style="color: #b91c1c;">
+                    <li th:each="erroCampo : ${#fields.errors('*')}" th:text="${erroCampo}"></li>
+                </ul>
                 
                 <h3>Dados Pessoais</h3>
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
